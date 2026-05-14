@@ -1,5 +1,8 @@
 # Agent Beads
 
+Read and follow shared coding behavior contract first:
+`/Users/paolo/brain/Work/_META/coding-agent-contract.md`
+
 > Adapted from ACF beads skill
 
 **v0.40+**: First-class support for agent tracking via `type=agent` beads.

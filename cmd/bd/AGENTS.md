@@ -1,5 +1,8 @@
 # Agent Instructions
 
+Read and follow shared coding behavior contract first:
+`/Users/paolo/brain/Work/_META/coding-agent-contract.md`
+
 This project uses **bd** (beads) for issue tracking. Run `bd prime` for full workflow context.
 
 ## Quick Reference
@@ -55,4 +58,3 @@ bd update <id> --acceptance "acceptance criteria"
 - NEVER stop before pushing - that leaves work stranded locally
 - NEVER say "ready to push when you are" - YOU must push
 - If push fails, resolve and retry until it succeeds
-

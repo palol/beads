@@ -1,5 +1,8 @@
 # Agent Instructions
 
+Read and follow shared coding behavior contract first:
+`/Users/paolo/brain/Work/_META/coding-agent-contract.md`
+
 <!-- bd-doctor-divergence: ok -->
 
 See [AGENT_INSTRUCTIONS.md](AGENT_INSTRUCTIONS.md) for full instructions.
