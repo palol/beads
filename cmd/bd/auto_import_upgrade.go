@@ -37,6 +37,22 @@ func maybeAutoImportJSONL(ctx context.Context, s storage.DoltStorage, beadsDir s
 		return // no JSONL file or empty — nothing to import
 	}
 
+	// Top-level emptiness guard: only auto-import into a genuinely EMPTY
+	// database. Without this, in Dolt sql-server mode (where the store is not
+	// an embedded jsonlImporter and the fallback path below has no
+	// in-transaction emptiness check) every write command re-imports the full
+	// JSONL and can silently clobber/revert live DB writes. Restores the
+	// GH#2994/GH#2999 guard that regressed during the embedded single-tx
+	// refactor; equivalent to upstream PR #4170. See GH#3880, GH#3948.
+	stats, err := s.GetStatistics(ctx)
+	if err != nil {
+		fmt.Fprintf(os.Stderr, "warning: auto-import: failed to check issue count: %v\n", err)
+		return
+	}
+	if stats.TotalIssues > 0 {
+		return // database is not empty — nothing to do
+	}
+
 	// Parse the JSONL file without touching the store.
 	issues, configEntries, err := parseJSONLFile(jsonlPath)
 	if err != nil {
